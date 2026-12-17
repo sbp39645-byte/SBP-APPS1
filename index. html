@@ -1,12 +1,444 @@
+
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SBP APPS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0969da">
+<title>SBP APPS - Official App Store</title>
+
+<style>
+:root {
+  --blue:#0969da;
+  --bg:#f3f6fc;
+  --card:#ffffff;
+  --text:#17243a;
+  --muted:#718096;
+  --border:#e3eaf5;
+}
+body.dark {
+  --bg:#0b1220;
+  --card:#151f31;
+  --text:#f0f5ff;
+  --muted:#a4b2c8;
+  --border:#27354a;
+}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.25s;
+}
+header {
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:22px;
+  font-weight:bold;
+}
+.logo-icon {
+  background:var(--blue);
+  color:white;
+  padding:10px;
+  border-radius:12px;
+}
+nav {
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+nav a {
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+}
+.theme-btn {
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:9px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.hero {
+  margin:25px auto;
+  width:90%;
+  max-width:1100px;
+  padding:55px 25px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#0755c9,#168bfa);
+  color:white;
+  text-align:center;
+}
+.hero h1 {
+  font-size:36px;
+  margin-bottom:15px;
+}
+.hero p {
+  line-height:1.7;
+  opacity:.9;
+}
+.hero button {
+  margin-top:22px;
+  padding:13px 25px;
+  background:white;
+  color:#0969da;
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.container {
+  width:90%;
+  max-width:1100px;
+  margin:35px auto;
+}
+.section-title {
+  font-size:25px;
+  margin-bottom:8px;
+}
+.subtitle {
+  color:var(--muted);
+  margin-bottom:20px;
+}
+.search {
+  width:100%;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+  margin:15px 0;
+  font-size:15px;
+}
+.filters {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:10px 0 25px;
+}
+.filter {
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:9px 16px;
+  border-radius:30px;
+  cursor:pointer;
+}
+.filter.active {
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.app-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  transition:.2s;
+}
+.app-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px #00000012;
+}
+.app-icon {
+  width:65px;
+  height:65px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#0969da,#51a4ff);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+.app-card h3 {
+  margin-bottom:8px;
+}
+.app-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  min-height:42px;
+}
+.app-meta {
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0;
+}
+.download {
+  display:block;
+  text-align:center;
+  background:var(--blue);
+  color:white;
+  text-decoration:none;
+  padding:12px;
+  border-radius:10px;
+  font-weight:bold;
+}
+.download.disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+.empty {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+  display:none;
+}
+.about {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  line-height:1.8;
+}
+footer {
+  text-align:center;
+  padding:30px 15px;
+  margin-top:45px;
+  background:var(--card);
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:600px) {
+  header {padding:13px 4%;}
+  .logo {font-size:18px;}
+  nav {gap:10px;}
+  nav a {font-size:12px;}
+  .hero {padding:40px 18px;}
+  .hero h1 {font-size:28px;}
+  .container {width:92%;}
+}
+</style>
 </head>
+
 <body>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">S</span>
+    SBP APPS
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#apps">Apps</a>
+    <a href="#about">About</a>
+    <button class="theme-btn" id="themeBtn">🌙</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
   <h1>Welcome to SBP APPS</h1>
-  <p>আমাদের অ্যাপ স্টোরে স্বাগতম!</p>
+  <p>
+    Discover useful Android applications.<br>
+    Explore apps and download them easily.
+  </p>
+  <button onclick="document.getElementById('apps').scrollIntoView({behavior:'smooth'})">
+    Explore Apps →
+  </button>
+</section>
+
+<main class="container" id="apps">
+
+  <h2 class="section-title">Explore Applications</h2>
+  <p class="subtitle">Find your favourite applications in SBP APPS.</p>
+
+  <input
+    type="search"
+    class="search"
+    id="search"
+    placeholder="🔍 Search applications..."
+  >
+
+  <div class="filters">
+    <button class="filter active" data-category="All">All Apps</button>
+    <button class="filter" data-category="Games">Games</button>
+    <button class="filter" data-category="Tools">Tools</button>
+    <button class="filter" data-category="Other">Other</button>
+  </div>
+
+  <div class="grid" id="appGrid"></div>
+  <div class="empty" id="empty">No applications found.</div>
+
+</main>
+
+<section class="container" id="about">
+  <h2 class="section-title">About SBP APPS</h2>
+  <div class="about">
+    <h3>Welcome to SBP APPS!</h3>
+    <p>
+      SBP APPS is an independent platform for discovering
+      useful Android applications and games.
+      Our goal is to provide a simple and user-friendly
+      application browsing experience.
+    </p>
+    <p>
+      Official Website: SBP APPS
+    </p>
+  </div>
+</section>
+
+<footer>
+  <h3>SBP APPS</h3>
+  <p>Explore • Discover • Download</p>
+  <p style="margin-top:12px">© 2026 SBP APPS. All rights reserved.</p>
+</footer>
+
+<script>
+
+// Add your applications here
+const apps = [
+  {
+    name:"SBP App 1",
+    category:"Tools",
+    icon:"S",
+    description:"Your first application description.",
+    version:"1.0",
+    size:"Coming Soon",
+    url:""
+  },
+  {
+    name:"SBP Game 1",
+    category:"Games",
+    icon:"🎮",
+    description:"Your gaming application description.",
+    version:"1.0",
+    size:"Coming Soon",
+    url:""
+  },
+  {
+    name:"SBP Tools",
+    category:"Other",
+    icon:"⚙",
+    description:"Useful tools for Android users.",
+    version:"1.0",
+    size:"Coming Soon",
+    url:""
+  }
+];
+
+const grid = document.getElementById("appGrid");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+let currentCategory = "All";
+
+function renderApps() {
+  const query = search.value.toLowerCase();
+
+  const filtered = apps.filter(app => {
+    const matchesName =
+      app.name.toLowerCase().includes(query) ||
+      app.description.toLowerCase().includes(query);
+
+    const matchesCategory =
+      currentCategory === "All" ||
+      app.category === currentCategory;
+
+    return matchesName && matchesCategory;
+  });
+
+  grid.innerHTML = "";
+
+  filtered.forEach(app => {
+    const card = document.createElement("article");
+    card.className = "app-card";
+
+    const icon = document.createElement("div");
+    icon.className = "app-icon";
+    icon.textContent = app.icon;
+
+    const name = document.createElement("h3");
+    name.textContent = app.name;
+
+    const desc = document.createElement("p");
+    desc.textContent = app.description;
+
+    const meta = document.createElement("div");
+    meta.className = "app-meta";
+    meta.textContent =
+      app.category + " • v" + app.version + " • " + app.size;
+
+    const link = document.createElement("a");
+    link.className = "download";
+
+    if (app.url) {
+      link.href = app.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Download APK ↓";
+    } else {
+      link.href = "#";
+      link.classList.add("disabled");
+      link.textContent = "Coming Soon";
+      link.addEventListener("click", e => e.preventDefault());
+    }
+
+    card.append(icon,name,desc,meta,link);
+    grid.appendChild(card);
+  });
+
+  empty.style.display = filtered.length ? "none" : "block";
+}
+
+search.addEventListener("input",renderApps);
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click",() => {
+    document.querySelectorAll(".filter").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    currentCategory = button.dataset.category;
+    renderApps();
+  });
+});
+
+const themeBtn = document.getElementById("themeBtn");
+
+function setTheme(dark) {
+  document.body.classList.toggle("dark",dark);
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+}
+
+setTheme(localStorage.getItem("sbp-theme") === "dark");
+
+themeBtn.addEventListener("click",() => {
+  const dark = !document.body.classList.contains("dark");
+  setTheme(dark);
+  localStorage.setItem("sbp-theme",dark ? "dark" : "light");
+});
+
+renderApps();
+
+</script>
+
 </body>
 </html>
