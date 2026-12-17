@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0969da">
+<title>SBP APPS | Official App Store</title>
+
+<style>
+:root{
+--blue:#0878ed;
+--bg:#f3f7ff;
+--card:#ffffff;
+--text:#17243a;
+--muted:#718096;
+--border:#e2eafa;
+}
+body.dark{
+--bg:#0b1220;
+--card:#151f31;
+--text:#f1f5ff;
+--muted:#a4b2c8;
+--border:#29374d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:.25s;
+}
+header{
+background:var(--card);
+border-bottom:1px solid var(--border);
+padding:15px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:sticky;
+top:0;
+z-index:10;
+}
+.logo{
+font-size:22px;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:10px;
+}
+.logo-icon{
+background:var(--blue);
+color:white;
+padding:10px 13px;
+border-radius:12px;
+}
+nav{display:flex;align-items:center;gap:18px}
+nav a{
+text-decoration:none;
+color:var(--text);
+font-size:14px;
+}
+.theme{
+background:var(--card);
+border:1px solid var(--border);
+color:var(--text);
+padding:9px 12px;
+border-radius:10px;
+}
+.hero{
+width:90%;
+max-width:1100px;
+margin:25px auto;
+padding:65px 20px;
+text-align:center;
+border-radius:24px;
+color:white;
+background:linear-gradient(135deg,#064dbd,#1598ff);
+}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{line-height:1.8;opacity:.9}
+.hero button{
+margin-top:25px;
+padding:14px 27px;
+border:0;
+border-radius:10px;
+background:white;
+color:#0878ed;
+font-weight:bold;
+cursor:pointer;
+}
+.container{
+width:90%;
+max-width:1100px;
+margin:40px auto;
+}
+.heading{font-size:26px;margin-bottom:9px}
+.subtitle{color:var(--muted);margin-bottom:20px}
+.search{
+width:100%;
+padding:16px;
+border-radius:12px;
+border:1px solid var(--border);
+background:var(--card);
+color:var(--text);
+font-size:15px;
+margin:15px 0;
+outline:none;
+}
+.filters{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+.filter{
+padding:10px 18px;
+border-radius:30px;
+border:1px solid var(--border);
+background:var(--card);
+color:var(--text);
+cursor:pointer;
+}
+.filter.active{
+background:var(--blue);
+color:white;
+border-color:var(--blue);
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+.card{
+padding:22px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+transition:.2s;
+}
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px #00000012;
+}
+.app-icon{
+height:65px;
+width:65px;
+border-radius:17px;
+display:grid;
+place-items:center;
+font-size:28px;
+background:linear-gradient(135deg,#0878ed,#50aaff);
+color:white;
+margin-bottom:17px;
+}
+.card h3{margin-bottom:10px}
+.card p{
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
+min-height:42px;
+}
+.info{
+font-size:12px;
+color:var(--muted);
+margin:15px 0;
+}
+.download{
+display:block;
+text-align:center;
+background:var(--blue);
+color:white;
+text-decoration:none;
+padding:12px;
+border-radius:10px;
+font-weight:bold;
+}
+.download.disabled{
+opacity:.6;
+}
+.empty{
+display:none;
+text-align:center;
+padding:35px;
+color:var(--muted);
+}
+.about{
+background:var(--card);
+padding:27px;
+border:1px solid var(--border);
+border-radius:18px;
+line-height:1.8;
+}
+footer{
+background:var(--card);
+border-top:1px solid var(--border);
+text-align:center;
+padding:35px 15px;
+margin-top:50px;
+color:var(--muted);
+}
+@media(max-width:600px){
+header{padding:13px 4%}
+.logo{font-size:18px}
+nav{gap:10px}
+nav a{font-size:12px}
+.hero{padding:45px 18px}
+.hero h1{font-size:29px}
+.container{width:92%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<span class="logo-icon">S</span>
+SBP APPS
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#apps">Apps</a>
+<a href="#about">About</a>
+<button class="theme" id="theme">🌙</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Welcome to SBP APPS</h1>
+<p>
+Discover amazing Android applications.<br>
+Explore, find and download your favourite apps.
+</p>
+<button onclick="document.getElementById('apps').scrollIntoView({behavior:'smooth'})">
+Explore Apps →
+</button>
+</section>
+
+<main class="container" id="apps">
+<h2 class="heading">Explore Applications</h2>
+<p class="subtitle">Find your favourite apps in one place.</p>
+
+<input
+class="search"
+id="search"
+type="search"
+placeholder="🔍 Search applications..."
+>
+
+<div class="filters">
+<button class="filter active" data-category="All">All Apps</button>
+<button class="filter" data-category="Games">Games</button>
+<button class="filter" data-category="Tools">Tools</button>
+<button class="filter" data-category="Other">Other</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">No applications found.</div>
+</main>
+
+<section class="container" id="about">
+<h2 class="heading">About Us</h2>
+<div class="about">
+<h3>Welcome to SBP APPS!</h3>
+<p>
+SBP APPS is an independent platform for discovering
+Android applications and games. Our goal is to create
+a simple and user-friendly experience for everyone.
+</p>
+<p>Explore • Discover • Download</p>
+</div>
+</section>
+
+<footer>
+<h3>SBP APPS</h3>
+<p>Official Website & Android Applications</p>
+<p style="margin-top:12px">© 2026 SBP APPS. All rights reserved.</p>
+</footer>
+
+<script>
+const apps=[
+{
+name:"SBP App 1",
+category:"Tools",
+icon:"S",
+description:"Your first Android application.",
+version:"1.0",
+url:""
+},
+{
+name:"SBP Game 1",
+category:"Games",
+icon:"🎮",
+description:"Your favourite gaming application.",
+version:"1.0",
+url:""
+},
+{
+name:"SBP Tools",
+category:"Other",
+icon:"⚙️",
+description:"Useful tools for Android users.",
+version:"1.0",
+url:""
+}
+];
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+const empty=document.getElementById("empty");
+let category="All";
+
+function showApps(){
+const q=search.value.toLowerCase();
+
+const result=apps.filter(app=>
+(app.name.toLowerCase().includes(q) ||
+app.description.toLowerCase().includes(q)) &&
+(category==="All" || app.category===category)
+);
+
+grid.innerHTML="";
+
+result.forEach(app=>{
+const card=document.createElement("article");
+card.className="card";
+
+const icon=document.createElement("div");
+icon.className="app-icon";
+icon.textContent=app.icon;
+
+const title=document.createElement("h3");
+title.textContent=app.name;
+
+const desc=document.createElement("p");
+desc.textContent=app.description;
+
+const info=document.createElement("div");
+info.className="info";
+info.textContent=app.category+" • v"+app.version;
+
+const link=document.createElement("a");
+link.className="download";
+
+if(app.url){
+link.href=app.url;
+link.textContent="Download APK ↓";
+link.target="_blank";
+link.rel="noopener noreferrer";
+}else{
+link.href="#";
+link.textContent="Coming Soon";
+link.classList.add("disabled");
+link.addEventListener("click",e=>e.preventDefault());
+}
+
+card.append(icon,title,desc,info,link);
+grid.appendChild(card);
+});
+
+empty.style.display=result.length?"none":"block";
+}
+
+search.addEventListener("input",showApps);
+
+document.querySelectorAll(".filter").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+category=btn.dataset.category;
+showApps();
+});
+});
+
+const themeBtn=document.getElementById("theme");
+
+function setTheme(dark){
+document.body.classList.toggle("dark",dark);
+themeBtn.textContent=dark?"☀️":"🌙";
+}
+
+try{
+setTheme(localStorage.getItem("sbp-theme")==="dark");
+}catch(e){
+setTheme(false);
+}
+
+themeBtn.addEventListener("click",()=>{
+const dark=!document.body.classList.contains("dark");
+setTheme(dark);
+try{
+localStorage.setItem("sbp-theme",dark?"dark":"light");
+}catch(e){}
+});
+
+showApps();
+</script>
+
+</body>
+  </html>
+                         
